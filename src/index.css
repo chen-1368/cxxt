@@ -1,26 +1,52 @@
 :root {
-  --bg: #0f0f13;
-  --bg-secondary: #1a1a24;
-  --bg-card: #1e1e2e;
-  --bg-hover: #2a2a3e;
-  --text: #cdd6f4;
-  --text-dim: #888ba7;
-  --text-bright: #f5f5ff;
-  --accent: #cba6f7;
-  --accent-dim: rgba(203, 166, 247, 0.15);
-  --border: #313244;
-  --border-light: #45475a;
-  --shadow: 0 4px 24px rgba(0,0,0,0.4);
-  --radius: 12px;
-  --content-width: 720px;
+  /* 背景系列 */
+  --bg: rgb(17, 17, 17); /* 页面最底层全局深色背景 */
+  --bg-secondary: #1a1a24; /* 次级背景，侧边栏、分隔区域 */
+  --bg-card: #1e1e2e; /* 卡片、阅读面板、弹窗背景 */
+  --bg-hover: #2a2a3e; /* 鼠标悬浮时的背景高亮 */
 
-  font: 16px/1.7 'Noto Serif SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+  /* 文字颜色系列 */
+  --text: rgb(153, 153, 153); /* 正文默认文字（浅灰蓝，柔和不刺眼） */
+  --text-dim: rgb(153, 153, 153); /* 次要文字、说明、页码、提示文本 */
+  --text-bright: rgb(219, 219, 219); /* 高亮文字、标题、重点内容 */
+
+  /* 主题强调色（紫粉色主色调） */
+  --accent: rgb(
+    194,
+    194,
+    194
+  ); /* 主色：选中文字、按钮、滚动条hover、高亮边框 */
+  --accent-dim: rgba(203, 166, 247, 0.15); /* 透明淡主色，用作背景高亮块 */
+
+  /* 边框线条 */
+  --border: #313244; /* 常规分割线、卡片边框 */
+  --border-light: #45475a; /* 浅边框，滚动条默认滑块、次要分割线 */
+
+  /* 通用布局样式 */
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4); /* 全局卡片阴影 */
+  --radius: 12px; /* 统一圆角大小，卡片、弹窗、按钮共用 */
+  --content-width: 1000px; /* 阅读内容最大宽度，控制正文不无限拉宽 */
+
+  font:
+    16px/1.25 "Microsoft YaHei",
+    Arial,
+    serif;
+  /* 简写 = font-size + line-height + font-family
+  字号，行高，默认字体黑体，备用衬线字体 */
+
   color: var(--text);
+  /* 全局默认文字颜色 */
   background: var(--bg);
+  /* 页面全局背景色 */
+
   font-synthesis: none;
+  /* 禁止浏览器自动合成粗体/斜体，字体渲染更规范 */
   text-rendering: optimizeLegibility;
+  /* 优化文字可读性，提升小字渲染清晰度 */
   -webkit-font-smoothing: antialiased;
+  /* Chrome/Safari 字体抗锯齿，文字更平滑 */
   -moz-osx-font-smoothing: grayscale;
+  /* Mac Firefox 灰度平滑字体 */
 }
 
 * {

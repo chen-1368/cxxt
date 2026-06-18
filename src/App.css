@@ -9,11 +9,8 @@
 /* ===== Header ===== */
 .site-header {
   border-bottom: 1px solid var(--border);
-  padding: 16px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(15, 15, 19, 0.9);
+  padding: 25px 0;
+  background: rgb(17, 17, 17);
   backdrop-filter: blur(12px);
 }
 
@@ -36,7 +33,9 @@
   text-decoration: none;
 }
 
-.site-logo:hover { opacity: 1; }
+.site-logo:hover {
+  opacity: 1;
+}
 
 .site-logo span {
   background: linear-gradient(135deg, var(--accent), #f38ba8);
@@ -66,7 +65,7 @@
 }
 
 .book-meta span + span::before {
-  content: '·';
+  content: "·";
   margin: 0 8px;
 }
 
@@ -74,7 +73,7 @@
   max-width: 560px;
   margin: 0 auto;
   color: var(--text-dim);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.8;
 }
 
@@ -216,8 +215,10 @@
 /* ===== Chapter Reading ===== */
 .chapter-page {
   max-width: var(--content-width);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   margin: 0 auto;
-  padding: 40px 20px 80px;
+  padding: 10px 40px;
   flex: 1;
 }
 
@@ -230,9 +231,10 @@
   line-height: 1.4;
 }
 
+/* ===== 章节内容 ===== */
 .chapter-content {
   font-size: 18px;
-  line-height: 2;
+  line-height: 1.5;
   color: var(--text);
 }
 
@@ -270,7 +272,6 @@
   border-color: var(--accent);
   color: var(--accent);
   opacity: 1;
-  transform: translateY(-1px);
   box-shadow: var(--shadow);
 }
 
@@ -315,11 +316,11 @@
 /* ===== Font Size Controls ===== */
 .font-controls {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 6px;
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 36px;
+  right: 36px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -370,7 +371,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .empty-state {
@@ -412,8 +415,8 @@
 /* ===== Back to Top ===== */
 .back-to-top {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  bottom: 36px;
+  left: 36px;
   width: 40px;
   height: 40px;
   display: flex;
@@ -436,14 +439,38 @@
 
 /* ===== Responsive ===== */
 @media (max-width: 640px) {
-  .book-hero h1 { font-size: 30px; }
-  .book-stats { gap: 24px; }
-  .stat-value { font-size: 22px; }
-  .chapter-grid { grid-template-columns: 1fr; }
-  .chapter-nav { flex-direction: column; }
-  .nav-btn { max-width: 100%; width: 100%; justify-content: center; }
-  .chapter-title { font-size: 22px; }
-  .chapter-content { font-size: 16px; }
-  .font-controls { bottom: 16px; right: 16px; }
-  .back-to-top { bottom: 16px; left: 16px; }
+  .book-hero h1 {
+    font-size: 30px;
+  }
+  .book-stats {
+    gap: 24px;
+  }
+  .stat-value {
+    font-size: 22px;
+  }
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .chapter-nav {
+    flex-direction: column;
+  }
+  .nav-btn {
+    max-width: 100%;
+    width: 100%;
+    justify-content: center;
+  }
+  .chapter-title {
+    font-size: 22px;
+  }
+  .chapter-content {
+    font-size: 16px;
+  }
+  .font-controls {
+    bottom: 16px;
+    right: 16px;
+  }
+  .back-to-top {
+    bottom: 16px;
+    left: 16px;
+  }
 }

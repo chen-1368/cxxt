@@ -147,10 +147,10 @@ export default function Chapter() {
 
       {/* Font size controls */}
       <div className="font-controls">
-        <button className="font-btn" onClick={() => changeFontSize(-2)} title="缩小字体">
+        <button className="font-btn" onClick={() => changeFontSize(-1)} title="缩小字体">
           A-
         </button>
-        <button className="font-btn" onClick={() => changeFontSize(2)} title="放大字体">
+        <button className="font-btn" onClick={() => changeFontSize(1)} title="放大字体">
           A+
         </button>
       </div>
