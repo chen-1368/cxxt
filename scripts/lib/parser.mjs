@@ -19,6 +19,7 @@ export function parseBookInfo(md) {
   const descMatch = md.match(
     /##\s*作品简介\s*\n+([\s\S]*?)(?=\n##\s|\n###\s|\Z)/,
   );
+  // console.log(descMatch);
   let description = descMatch ? descMatch[1].trim() : "";
   // 在第一个"####"标题(通常是"月票推荐票")、作者感言、打赏等噪音处截断
   const noiseMarkers = [
@@ -41,7 +42,7 @@ export function parseBookInfo(md) {
   // 清理：去掉 (括号注)、[链接](url)、#### 等噪音
   description = description
     .replace(/^\(.*?\)\s*/m, "")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "")
     .replace(/^#{1,6}\s.*$/gm, "")
     .replace(/\s+/g, " ")
     .replace(/&nbsp;/g, " ")
@@ -155,6 +156,7 @@ export function parseChapter(md) {
     ) {
       i++;
     }
+    // console.log(lines);
     // 收集正文直到下一个 # 标题或链接密集段
     const bodyLines = [];
     for (; i < lines.length; i++) {
@@ -233,8 +235,8 @@ function cleanText(text) {
     .replace(/&nbsp;/g, " ")
     .replace(/\(本章完\)|（本章完）/g, "")
     // 去掉段评数（句末/段末附加的数字，如 "开脉丹！245"、"力量束缚...13"）
-    .replace(/([\u4e00-\u9fff！？。…]+)\d{1,4}(?=\n|$)/g, "$1")
-    .replace(/([\u4e00-\u9fff！？。…]+)\d{1,4}$/gm, "$1")
+    .replace(/([\u4e00-\u9fff！？。…‘”]+)\d{1,4}(?=\n|$)/g, "$1")
+    .replace(/([\u4e00-\u9fff！？。…‘”]+)\d{1,4}$/gm, "$1")
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .replace(/[ \t]{2,}/g, " ")
