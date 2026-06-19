@@ -75,6 +75,7 @@
   color: var(--text-dim);
   font-size: 18px;
   line-height: 1.8;
+  text-indent: 2em;
 }
 
 .book-stats {
@@ -218,7 +219,8 @@
   border-left: 1px solid var(--border);
   border-right: 1px solid var(--border);
   margin: 0 auto;
-  padding: 10px 40px;
+  padding: 0 40px;
+  padding-top: 40px;
   flex: 1;
 }
 
@@ -247,9 +249,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 60px;
+  margin-top: 40px;
   padding-top: 30px;
+  padding-bottom: 30px;
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   gap: 16px;
 }
 

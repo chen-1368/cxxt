@@ -1,6 +1,56 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 
+/**
+ * 章节导航条：上一章 / 目录 / 下一章
+ *
+ * 当对应位置没有章节时渲染为 disabled 状态，避免点击越界。
+ */
+function ChapterNav({ prev, next, prevTitle, nextTitle }) {
+  const hasPrev = prev !== null && prev !== undefined
+  const hasNext = next !== null && next !== undefined
+
+  return (
+    <nav className="chapter-nav">
+      {hasPrev ? (
+        <Link to={`/chapter/${prev}`} className="nav-btn">
+          <div>
+            <div className="nav-btn-label">上一章</div>
+            <div className="nav-btn-text">{prevTitle || `第${prev + 1}章`}</div>
+          </div>
+        </Link>
+      ) : (
+        <div className="nav-btn disabled">
+          <div>
+            <div className="nav-btn-label">上一章</div>
+            <div className="nav-btn-text">已是第一章</div>
+          </div>
+        </div>
+      )}
+
+      <div className="nav-center">
+        <Link to="/" className="btn-catalog">目录</Link>
+      </div>
+
+      {hasNext ? (
+        <Link to={`/chapter/${next}`} className="nav-btn" style={{ textAlign: 'right' }}>
+          <div>
+            <div className="nav-btn-label">下一章</div>
+            <div className="nav-btn-text">{nextTitle || `第${next + 1}章`}</div>
+          </div>
+        </Link>
+      ) : (
+        <div className="nav-btn disabled" style={{ textAlign: 'right' }}>
+          <div>
+            <div className="nav-btn-label">下一章</div>
+            <div className="nav-btn-text">已是最后一章</div>
+          </div>
+        </div>
+      )}
+    </nav>
+  )
+}
+
 export default function Chapter() {
   const { index } = useParams()
   const navigate = useNavigate()
@@ -100,49 +150,24 @@ export default function Chapter() {
     <>
       <article className="chapter-page">
         <h1 className="chapter-title">{chapter.title}</h1>
+        <ChapterNav
+          prev={chapter.prev}
+          next={chapter.next}
+          prevTitle={prevTitle}
+          nextTitle={nextTitle}
+        />
         <div className="chapter-content" style={{ fontSize: `${fontSize}px` }}>
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
 
-        <nav className="chapter-nav">
-          {chapter.prev !== null && chapter.prev !== undefined ? (
-            <Link to={`/chapter/${chapter.prev}`} className="nav-btn">
-              <div>
-                <div className="nav-btn-label">上一章</div>
-                <div className="nav-btn-text">{prevTitle || `第${chapter.prev + 1}章`}</div>
-              </div>
-            </Link>
-          ) : (
-            <div className="nav-btn disabled">
-              <div>
-                <div className="nav-btn-label">上一章</div>
-                <div className="nav-btn-text">已是第一章</div>
-              </div>
-            </div>
-          )}
-
-          <div className="nav-center">
-            <Link to="/" className="btn-catalog">目录</Link>
-          </div>
-
-          {chapter.next !== null && chapter.next !== undefined ? (
-            <Link to={`/chapter/${chapter.next}`} className="nav-btn" style={{ textAlign: 'right' }}>
-              <div>
-                <div className="nav-btn-label">下一章</div>
-                <div className="nav-btn-text">{nextTitle || `第${chapter.next + 1}章`}</div>
-              </div>
-            </Link>
-          ) : (
-            <div className="nav-btn disabled" style={{ textAlign: 'right' }}>
-              <div>
-                <div className="nav-btn-label">下一章</div>
-                <div className="nav-btn-text">已是最后一章</div>
-              </div>
-            </div>
-          )}
-        </nav>
+        <ChapterNav
+          prev={chapter.prev}
+          next={chapter.next}
+          prevTitle={prevTitle}
+          nextTitle={nextTitle}
+        />
       </article>
 
       {/* Font size controls */}
