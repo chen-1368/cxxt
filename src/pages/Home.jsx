@@ -102,7 +102,6 @@ export default function Home() {
                 to={`/chapter/${globalIdx}`}
                 className="chapter-item"
               >
-                <span className="chapter-index">{globalIdx + 1}</span>
                 {ch.title}
               </Link>
             )

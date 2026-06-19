@@ -8,10 +8,13 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "crawl": "node scripts/crawl.mjs"
+    "crawl": "node scripts/crawl.mjs",
+    "crawl:book": "node scripts/crawl-book.mjs",
+    "crawl:catalog": "node scripts/crawl-catalog.mjs",
+    "crawl:chapters": "node scripts/crawl-chapters.mjs",
+    "crawl:demo": "node scripts/crawl.mjs --demo"
   },
   "dependencies": {
-    "cheerio": "^1.2.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.18.0"
