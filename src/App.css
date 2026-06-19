@@ -76,6 +76,7 @@
   font-size: 18px;
   line-height: 1.8;
   text-indent: 2em;
+  text-align: justify;
 }
 
 .book-stats {
@@ -243,6 +244,7 @@
 .chapter-content p {
   text-indent: 2em;
   margin: 0.9em 0;
+  text-align: justify;
 }
 
 .chapter-nav {
